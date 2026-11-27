@@ -1,10 +1,11 @@
 import requests
+import os
 from flask import Flask, render_template, request, redirect, session
 from flask_sqlalchemy import SQLAlchemy
 
 app = Flask(__name__)
 
-app.secret_key = "navora_secret_key"
+app.secret_key = os.environ["SECERET_KEY"]
 
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///navora.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
